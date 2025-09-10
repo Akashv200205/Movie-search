@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tailwind -->
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Ionicons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <!-- Icon -->
+  <link rel="shortcut icon" href="Img/head icon.jpg" type="image">
+  <title>Movie Search Website</title>
+</head>
+
+<body class="flex bg-[#1b1a1a] h-screen">
+
+  <!-- Sidebar -->
+  <header class="w-16 h-screen bg-black flex flex-col items-center py-2 gap-10 relative z-10">
+    <a href="" class="flex flex-col items-center group">
+      <div class="bg-[#838ce5] rounded-full mt-5 w-8 h-8 hover:bg-[#838ce5] flex items-center justify-center">
+        <ion-icon class="w-full h-full group-hover:text-white" name="person-circle-outline"></ion-icon>
+      </div>
+      <span class="text-[#838ce5] group-hover:text-white">Profile</span>
+    </a>
+
+    <a href="#" class="text-white text-3xl hover:text-[#838ce5]">
+<div
+  class="p-5 overflow-hidden w-[60px] h-[60px] hover:w-[270px] bg-white hover:bg-[#838ce5] shadow-[1px_1px_20px_rgba(245, 40, 145, 0.8)] rounded-full flex group items-center hover:duration-300 duration-300 absolute left-0 top-24"
+>
+  <div class="flex items-center justify-center fill-[#838ce5]">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      id="Isolation_Mode"
+      data-name="Isolation Mode"
+      viewBox="0 0 24 24"
+      width="22"
+      height="22"
+    >
+      <path
+        d="M18.9,16.776A10.539,10.539,0,1,0,16.776,18.9l5.1,5.1L24,21.88ZM10.5,18A7.5,7.5,0,1,1,18,10.5,7.507,7.507,0,0,1,10.5,18Z"
+      ></path>
+    </svg>
+  </div>
+  <input
+    type="text"
+    class=" text-[15px] bg-transparent w-full text-black font-normal px-4"
+  />
+</div>
+
+    </a>
+    <a href="#" class="text-white text-3xl hover:text-[#838ce5]">
+      <ion-icon name="film-sharp"></ion-icon>
+    </a>
+    <a href="#" class="text-white text-3xl hover:text-[#838ce5]">
+      <ion-icon name="home-sharp"></ion-icon>
+    </a>
+    <a href="#" class="text-white text-3xl hover:text-[#838ce5]">
+      <ion-icon name="desktop-sharp"></ion-icon>
+    </a>
+    <a href="#" class="text-white text-3xl hover:text-[#838ce5]">
+      <ion-icon name="add-sharp"></ion-icon>
+    </a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-4 h-screen w-full bg-cover bg-center overflow-y-auto">
+
+    <!-- image -->
+    <div class="relative w-full h-[600px]  overflow-auto">
+
+      <img src="Img/BB1.jpg" class="w-full h-full object-cover rounded-md" alt="Breaking Bad">
+      
+      <div class="flex items-center justify-center p-5">
+  <div class="rounded-lg bg-gray-200 p-5">
+    <div class="flex">
+      <div class="flex w-10 items-center justify-center rounded-tl-lg rounded-bl-lg border-r border-gray-200 bg-white p-5">
+        <svg viewBox="0 0 20 20" aria-hidden="true" class="pointer-events-none absolute w-5 fill-gray-500 transition">
+          <path d="M16.72 17.78a.75.75 0 1 0 1.06-1.06l-1.06 1.06ZM9 14.5A5.5 5.5 0 0 1 3.5 9H2a7 7 0 0 0 7 7v-1.5ZM3.5 9A5.5 5.5 0 0 1 9 3.5V2a7 7 0 0 0-7 7h1.5ZM9 3.5A5.5 5.5 0 0 1 14.5 9H16a7 7 0 0 0-7-7v1.5Zm3.89 10.45 3.83 3.83 1.06-1.06-3.83-3.83-1.06 1.06ZM14.5 9a5.48 5.48 0 0 1-1.61 3.89l1.06 1.06A6.98 6.98 0 0 0 16 9h-1.5Zm-1.61 3.89A5.48 5.48 0 0 1 9 14.5V16a6.98 6.98 0 0 0 4.95-2.05l-1.06-1.06Z"></path>
+        </svg>
+      </div>
+      <input type="text" class="w-full max-w-[160px] bg-white pl-2 text-base font-semibold outline-0" placeholder="" id="Mname">
+      <input type="button" onclick="searchBtn()" value="Search" class="bg-[#838ce5] p-2 rounded-tr-lg rounded-br-lg text-white font-semibold hover:bg-[#838ce5] transition-colors">
+    </div>
+  </div>
+</div>
+
+      <!-- Movie Name -->
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-center items-start px-10 overflow-hidden">
+        <h1 class="text-3xl font-bold mb-96"><b class="text-[#838ce5] text-5xl">N</b>Movies </h1>
+        <h2 class="text-4xl font-bold text-white mb-6">
+          <span class="text-green-700">Br</span>eaking <span class="text-green-700">Ba</span>d
+        </h2>
+
+        <div class="flex gap-4">
+          <button class="text-white hover:text-white backdrop-blur-lg bg-gradient-to-tr from-[#838ce5] to-[#787fba]
+             rounded-md py-2 px-6 shadow cursor-pointer duration-700">
+            Watch
+          </button>
+          <a href="https://youtu.be/HhesaQXLuRY" target="_blank" class="relative group inline-block">
+            <button class="text-black hover:text-white backdrop-blur-lg 
+                 bg-white rounded-md py-2 px-6 shadow hover:bg-[#838ce5] duration-200 cursor-pointer">
+              Trailer
+            </button>
+            <span
+              class="absolute -bottom-8 left-1/2 -translate-x-1/2
+                     bg-black text-white text-sm px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition duration-300 whitespace-nowrap">
+              Open in YouTube
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div id="result">
+      
+    </div>
+
+    <!-- 2nd section -->
+    <div class="mt-32 bg-black/80 p-6 rounded-lg">
+      <!-- Heading -->
+      <h1 class="text-5xl font-bold text-white">Latest</h1>
+      <div class="relative mt-8">
+        <!-- Latest cinema -->
+        <div id="latest" class="flex gap-8 mt-8 overflow-x-hidden scroll-smooth no-scrollbar pr-12 h-80">
+          <!-- Posters -->
+          <div class="w-40 h-[240px] shrink-0 overflow-hidden"><img src="Img/lokah.jpg" alt=""
+              class="w-full h-full object-cover rounded">
+            <p class="text-white text-center mt-4">Lokah</p>
+          </div>
+          <div class="w-40 h-[240px] shrink-0"><img src="Img/f1.webp" alt="" class="w-full h-full object-cover rounded">
+          </div>
+          <div class="w-40 h-[240px] shrink-0"><img src="Img/thalaivar-171-movie-poster-4k-wallpaper-6951611.jpg" alt=""
+              class="w-full h-full object-cover rounded"></div>
+          <div class="w-40 h-[240px] shrink-0"><img src="Img/param sundari.jpg" alt=""
+              class="w-full h-full object-cover rounded"></div>
+          <div class="w-40 h-[240px] shrink-0"><img src="Img/hridayapoorvam1.jpg" alt=""
+              class="w-full h-full object-cover rounded"></div>
+          <div class="w-40 h-[240px] shrink-0"><img src="Img/conjuring.jpg" alt=""
+              class="w-full h-full object-cover rounded"></div>
+          <div class="w-40 h-[240px] shrink-0"><img src="Img/conjuring.jpg" alt=""
+              class="w-full h-full object-cover rounded"></div>
+
+        </div>
+
+        <!-- Scroll buttons -->
+        <button onclick="scrollRight('latest')"
+          class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/30 text-white px-3 py-2 rounded-full hover:bg-black/50">
+          &#10095;
+        </button>
+        <button onclick="scrollLeft('latest')"
+          class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/30 text-white px-3 py-2 rounded-full hover:bg-black/50">
+          &#10094;
+        </button>
+      </div>
+    </div>
+
+    <!-- 3rd section -->
+    <div class="mt-16 bg-[#111827]/90 p-6 rounded-lg">
+      <!-- Heading -->
+      <h1 class="text-5xl font-bold text-white">Fiction</h1>
+      <div class="relative mt-8">
+        <!-- Fiction -->
+        <div id="fiction" class="flex overflow-x-hidden scroll-smooth no-scrollbar pr-12 mt-8 gap-8">
+          <div class="w-40 h-[240px] shrink-0"><img src="Img/interstellar.jpg" alt=""
+              class="w-full h-full object-cover rounded"></div>
+          <div class="w-40 h-[240px] shrink-0"><img src="Img/FightClub.jpg" alt=""
+              class="w-full h-full object-cover rounded"></div>
+          <div class="w-40 h-[240px] shrink-0"><img src="Img/pulpFiction.jpg" alt=""
+              class="w-full h-full object-cover rounded"></div>
+          <div class="w-40 h-[240px] shrink-0"><img src="Img/Matrix.jpg" alt=""
+              class="w-full h-full object-cover rounded"></div>
+          <div class="w-40 h-[240px] shrink-0"><img src="Img/Inception1.jpg" alt=""
+              class="w-full h-full object-cover rounded"></div>
+          <div class="w-40 h-[240px] shrink-0"><img src="Img/Substance1.jpg" alt=""
+              class="w-full h-full object-cover rounded"></div>
+          <div class="w-40 h-[240px] shrink-0"><img src="Img/predestination1.jpg" alt=""
+              class="w-full h-full object-cover rounded"></div>
+        </div>
+
+        <!-- Scroll buttons -->
+        <button onclick="scrollRight('fiction')"
+          class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/30 text-white px-3 py-2 rounded-full hover:bg-black/50">
+          &#10095;
+        </button>
+        <button onclick="scrollLeft('fiction')"
+          class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/30 text-white px-3 py-2 rounded-full hover:bg-black/50">
+          &#10094;
+        </button>
+      </div>
+    </div>
+
+
+    
+
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
